@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anjum Altaf — Enterprise Power BI &amp; SQL Analytics Portfolio</title>
+  <meta name="description" content="Live interactive Power BI dashboards, SQL Server 2025 Data Warehouse architecture, DAX engineering, Row-Level Security (RLS), and Incremental Refresh portfolio by Anjum Altaf." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --dark: #0f172a;
+      --dark-card: #1e293b;
+      --primary: #0284c7;
+      --primary-bright: #38bdf8;
+      --accent: #1d4ed8;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: #38bdf8; }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff !important;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 80% 10%, rgba(14, 165, 233, 0.22), transparent 45%),
+                  linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 3.6rem 1.5rem 3.2rem;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.95rem, 3.4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span { color: #38bdf8; }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.03rem;
+      max-width: 640px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    .stat-card {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 1.1rem 1.15rem;
+    }
+
+    .stat-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #38bdf8;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.2rem;
+    }
+
+    /* Report Switcher Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-btn {
+      flex: 1 1 300px;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      border-color: #7dd3fc;
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+      box-shadow: 0 8px 20px -8px rgba(2, 132, 199, 0.28);
+    }
+
+    .tab-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .live-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #047857;
+      background: #d1fae5;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .tab-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Power BI Stage */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .stage-bar strong { color: var(--text); }
+
+    .stage-actions {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .btn-small {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+      padding: 0.4rem 0.8rem;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-small:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .iframe-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9.5;
+      min-height: 560px;
+      background: #0f172a;
+    }
+
+    .iframe-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .report-panel { display: none; }
+    .report-panel.active { display: block; }
+
+    /* Context Highlights */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding: 1.35rem;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+
+    .highlight-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .highlight-box h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .highlight-box p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Proof Gallery */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .proof-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.08);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+
+    .proof-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.16);
+    }
+
+    .proof-img-wrap {
+      height: 195px;
+      background: #f1f5f9;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .proof-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .proof-body {
+      padding: 1rem 1.1rem;
+    }
+
+    .proof-body h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .proof-body p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(4px);
+      padding: 2rem;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      background: #fff;
+    }
+
+    .lightbox-caption {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #cbd5e1;
+      padding: 2.2rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover { text-decoration: underline; }
+
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .highlights-grid, .proof-grid { grid-template-columns: 1fr; }
+      .iframe-wrap { min-height: 420px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">AA</span>
+        <span>Anjum Altaf &middot; BI Portfolio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#dashboards">Live Reports</a>
+        <a href="#architecture">Architecture Proof</a>
+        <a href="https://github.com/raakhan101-max/CloudPulse-SaaS-Enterprise-BI" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://www.linkedin.com/in/anjum-altaf-6593833b/" target="_blank" rel="noopener" class="nav-cta">LinkedIn Profile</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">
+          <span class="dot"></span>
+          Live Interactive Power BI &amp; SQL Server Showcase
+        </div>
+        <h1>Enterprise <span>Power BI</span> &amp; <span>SQL</span> Analytics Portfolio</h1>
+        <p>
+          Explore two fully interactive, live Power BI reports below—no Microsoft login required.
+          Click slicers, hover tooltips, cross-filter visuals, and inspect the underlying SQL Server 2025
+          Data Warehouse, Star Schema, Row-Level Security (RLS), and On-Premises Gateway architecture.
+        </p>
+        <div class="hero-tags">
+          <span class="tag">SQL Server 2025</span>
+          <span class="tag">Power BI &amp; DAX</span>
+          <span class="tag">Star Schema Modeling</span>
+          <span class="tag">100% Query Folding</span>
+          <span class="tag">Row-Level Security (RLS)</span>
+          <span class="tag">Incremental Refresh</span>
+          <span class="tag">On-Premises Gateway</span>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num">2 Live Apps</div>
+          <div class="stat-label">7 Interactive Executive Pages</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">SQL-to-Power BI Reconciled</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">21+ DAX</div>
+          <div class="stat-label">ARR, Churn, DSO &amp; Margin KPIs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4 RLS Roles</div>
+          <div class="stat-label">Regional Access Governance</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Interactive Dashboards -->
+  <main class="container" id="dashboards">
+    <div class="section-head">
+      <div>
+        <h2>Interactive Live Dashboards</h2>
+        <p>Select a project below to interact with live slicers, tooltips, drill-downs, and page navigation.</p>
+      </div>
+    </div>
+
+    <!-- Switcher Tabs -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchReport('cloudpulse', this)">
+        <div class="tab-title">
+          <span>1. CloudPulse SaaS — Enterprise Revenue, Churn &amp; Finance</span>
+          <span class="live-pill">Live Interactive</span>
+        </div>
+        <div class="tab-sub">SQL Server 2025 DW &bull; 3 Pages &bull; 21 DAX Measures &bull; AI Decomposition Tree &bull; Incremental Refresh</div>
+      </button>
+
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchReport('tradenova', this)">
+        <div class="tab-title">
+          <span>2. TradeNova Analytics — Global E-Commerce &amp; Profitability</span>
+          <span class="live-pill">Live Interactive</span>
+        </div>
+        <div class="tab-sub">4 Pages &bull; Forecasting &bull; What-If Price Simulation &bull; Field Parameters &bull; Azure Map</div>
+      </button>
+    </div>
+
+    <!-- Panel 1: CloudPulse -->
+    <section id="panel-cloudpulse" class="stage-card report-panel active">
+      <div class="stage-bar">
+        <div>
+          <strong>CloudPulse SaaS (3 Pages):</strong> Use the bottom arrows (<em>1 of 3</em>) to explore <strong>Revenue &amp; AR</strong>, <strong>Growth &amp; Churn</strong>, and <strong>Finance &amp; Profitability</strong>.
+        </div>
+        <div class="stage-actions">
+          <a class="btn-small" href="https://app.powerbi.com/view?r=eyJrIjoiNjk0NWY1NjMtZTIxMi00ZjNkLTkwYmEtZTM1YTJlMTE2ZDQ5IiwidCI6Ijg1ZmFmNGUwLTViOTItNGEyOC1hYjgxLTljM2Q4ZDQ5ZDMxOSJ9" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+          <a class="btn-small" href="https://github.com/raakhan101-max/CloudPulse-SaaS-Enterprise-BI" target="_blank" rel="noopener">View SQL &amp; Docs</a>
+        </div>
+      </div>
+
+      <div class="iframe-wrap">
+        <iframe
+          title="CloudPulse_SaaS_Public"
+          src="https://app.powerbi.com/view?r=eyJrIjoiNjk0NWY1NjMtZTIxMi00ZjNkLTkwYmEtZTM1YTJlMTE2ZDQ5IiwidCI6Ijg1ZmFmNGUwLTViOTItNGEyOC1hYjgxLTljM2Q4ZDQ5ZDMxOSJ9"
+          allowFullScreen="true">
+        </iframe>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="highlight-box">
+          <h4>Revenue &amp; Collections ($8.61M Billed)</h4>
+          <p>Tracks 98.2% collection rate, 18-day DSO, Q4 2026 receivables gap, and an Account Manager overdue action list ($58.1K).</p>
+        </div>
+        <div class="highlight-box">
+          <h4>SaaS Churn &amp; AI Root-Cause ($3.91M ARR)</h4>
+          <p>Reveals Mid-Market as the primary churn driver (27.4% logo churn) while Enterprise retains 100%, paired with an Industry &times; Region heat map.</p>
+        </div>
+        <div class="highlight-box">
+          <h4>Break-Even &amp; Profitability (58.4% GM)</h4>
+          <p>Demonstrates monthly revenue crossing break-even in mid-2025 (+69.4% YoY growth), COGS vs. OpEx split, and department cost ownership.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2: TradeNova -->
+    <section id="panel-tradenova" class="stage-card report-panel">
+      <div class="stage-bar">
+        <div>
+          <strong>TradeNova Analytics (4 Pages):</strong> Use the left dark icon bar to navigate <strong>Executive Summary</strong>, <strong>Global Map</strong>, <strong>Product What-If Simulation</strong>, and <strong>Customer Insights</strong>.
+        </div>
+        <div class="stage-actions">
+          <a class="btn-small" href="https://app.powerbi.com/view?r=eyJrIjoiNzY4OTVhY2MtZTE1MS00YmNhLWIwZjUtZDRhZGU5M2U4NzhmIiwidCI6Ijg1ZmFmNGUwLTViOTItNGEyOC1hYjgxLTljM2Q4ZDQ5ZDMxOSJ9" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+        </div>
+      </div>
+
+      <div class="iframe-wrap">
+        <iframe
+          title="TradeNova_Public"
+          src="https://app.powerbi.com/view?r=eyJrIjoiNzY4OTVhY2MtZTE1MS00YmNhLWIwZjUtZDRhZGU5M2U4NzhmIiwidCI6Ijg1ZmFmNGUwLTViOTItNGEyOC1hYjgxLTljM2Q4ZDQ5ZDMxOSJ9"
+          allowFullScreen="true">
+        </iframe>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="highlight-box">
+          <h4>Executive Sales &amp; Forecasting ($24.9M)</h4>
+          <p>Monitors $24.9M revenue, $10.5M profit, 25.2K orders, 2.17% return rate, KPI sparkline cards, and a built-in revenue forecast cone.</p>
+        </div>
+        <div class="highlight-box">
+          <h4>What-If Price Simulation &amp; Gauges</h4>
+          <p>Interactive price-adjustment slider, dynamic Field Parameter metric switcher, and target-vs-actual gauge cards for product profitability.</p>
+        </div>
+        <div class="highlight-box">
+          <h4>Geospatial &amp; Customer Segmentation</h4>
+          <p>Global Azure Map regional filter, Top 100 customer ranking with conditional bars, and income/occupation demographic breakdown.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Proof Section -->
+    <section id="architecture" style="margin-top: 3.2rem;">
+      <div class="section-head">
+        <div>
+          <h2>Enterprise Architecture &amp; Governance Proof (CloudPulse)</h2>
+          <p>Public web embeds disable RLS by Microsoft design—below is live verification of the production model, SQL reconciliation, RLS roles, and Cloud Gateway refresh. Click any card to zoom.</p>
+        </div>
+      </div>
+
+      <div class="proof-grid">
+        <article class="proof-card" onclick="openLightbox('assets/04_star_schema.png', 'Star Schema Semantic Model — 4 Conformed Dimensions & 3 Fact Tables (8 Single-Direction 1:* Relationships)')">
+          <div class="proof-img-wrap">
+            <img src="assets/04_star_schema.png" alt="Star Schema Model View" loading="lazy" />
+          </div>
+          <div class="proof-body">
+            <h3>Star Schema Semantic Model</h3>
+            <p>8 single-direction 1:* relationships, Dim Date marked as Date Table, hidden foreign keys, and 21 organized DAX measures.</p>
+          </div>
+        </article>
+
+        <article class="proof-card" onclick="openLightbox('assets/05_rls_emea.png', 'Live Row-Level Security (RLS) — EMEA_Manager Role ($2.31M Billed, Omar Al-Mansoor Accounts Only)')">
+          <div class="proof-img-wrap">
+            <img src="assets/05_rls_emea.png" alt="RLS EMEA Manager Verification" loading="lazy" />
+          </div>
+          <div class="proof-body">
+            <h3>Live RLS — EMEA Manager</h3>
+            <p>Locks KPIs, charts, and overdue tables strictly to EMEA ($2.31M billed) and Omar Al-Mansoor's accounts.</p>
+          </div>
+        </article>
+
+        <article class="proof-card" onclick="openLightbox('assets/06_rls_na.png', 'Live Row-Level Security (RLS) — NA_Manager Role ($1.98M Billed, Sarah Jenkins Accounts Only)')">
+          <div class="proof-img-wrap">
+            <img src="assets/06_rls_na.png" alt="RLS North America Manager Verification" loading="lazy" />
+          </div>
+          <div class="proof-body">
+            <h3>Live RLS — North America Manager</h3>
+            <p>Restricts access strictly to North America ($1.98M billed) and Sarah Jenkins's book of business.</p>
+          </div>
+        </article>
+
+        <article class="proof-card" onclick="openLightbox('assets/07_incremental_refresh.png', 'Incremental Refresh Policy — 5-Year Archive, 2-Month Refresh, Detect Data Changes via ModifiedDate (100% Query Folded)')">
+          <div class="proof-img-wrap">
+            <img src="assets/07_incremental_refresh.png" alt="Incremental Refresh Policy" loading="lazy" />
+          </div>
+          <div class="proof-body">
+            <h3>Incremental Refresh &amp; Query Folding</h3>
+            <p>5-year historical archive + 2-month rolling refresh with Detect Data Changes on ModifiedDate and zero folding warnings.</p>
+          </div>
+        </article>
+
+        <article class="proof-card" onclick="openLightbox('assets/08_sql_reconciliation.jpg', 'Penny-for-Penny SQL Server 2025 Reconciliation in SSMS — All Headline KPIs Verified')">
+          <div class="proof-img-wrap">
+            <img src="assets/08_sql_reconciliation.jpg" alt="SSMS SQL Reconciliation" loading="lazy" />
+          </div>
+          <div class="proof-body">
+            <h3>SQL Server 2025 Reconciliation</h3>
+            <p>Verified $8.61M Billed, $8.46M Collected, $3.91M Active ARR, 373 Active Subs, and $10.52M Expenses in SSMS.</p>
+          </div>
+        </article>
+
+        <article class="proof-card" onclick="openLightbox('assets/09_gateway_refresh.png', 'Power BI Service — Live Cloud Refresh Completed via On-Premises Data Gateway (Standard Mode)')">
+          <div class="proof-img-wrap">
+            <img src="assets/09_gateway_refresh.png" alt="On-Premises Data Gateway Cloud Refresh Completed" loading="lazy" />
+          </div>
+          <div class="proof-body">
+            <h3>On-Premises Data Gateway Automation</h3>
+            <p>Standard-mode gateway using a least-privilege SQL read-only account (pbi_reader / db_datareader) with daily scheduled refresh.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" aria-label="Close preview" onclick="closeLightbox(event)">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 <strong>Anjum Altaf</strong> &middot; Enterprise Power BI &amp; SQL Data Analyst &middot; Riyadh, Saudi Arabia</div>
+      <div class="footer-links">
+        <a href="https://github.com/raakhan101-max" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/anjum-altaf-6593833b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.mdcathub.com/" target="_blank" rel="noopener">MDCATHub</a>
+        <a href="mailto:raakhan101@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchReport(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      document.querySelectorAll('.report-panel').forEach(p => p.classList.remove('active'));
+
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      document.getElementById('panel-' + name).classList.add('active');
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
