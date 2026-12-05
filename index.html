@@ -77,6 +77,36 @@
       color: #fff;
     }
 
+    .hero-profile {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+    }
+
+    .hero-profile-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .hero-profile-role {
+      font-size: 0.86rem;
+      color: #94a3b8;
+      margin-top: 0.15rem;
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
@@ -545,6 +575,13 @@
   <header class="hero">
     <div class="hero-inner">
       <div>
+        <div class="hero-profile">
+          <img src="https://github.com/raakhan101-max.png" alt="Anjum Altaf" class="hero-avatar" />
+          <div>
+            <div class="hero-profile-name">Anjum Altaf</div>
+            <div class="hero-profile-role">Power BI Data Analyst &middot; IT Trainer &middot; EdTech Developer</div>
+          </div>
+        </div>
         <div class="eyebrow">
           <span class="dot"></span>
           Live Interactive Power BI &amp; SQL Server Showcase
